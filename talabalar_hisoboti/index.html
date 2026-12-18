@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talabalar hisoboti — o'qituvchi jurnali</title>
+  <meta name="description" content="Talabalar va ularning baholari: o'rtacha ball, eng yaxshi talaba, o'chirish. Sof HTML, CSS va JavaScript." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h8' stroke='%23a78bfa' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid-noise"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">TH</span>
+      <span class="brand-text">
+        <strong>Talabalar hisoboti</strong>
+        <small>o'qituvchi jurnali</small>
+      </span>
+    </a>
+    <div class="header-meta">
+      <span class="pill">Elementar programming · Loyiha 5</span>
+      <span class="pill pill-live"><span class="dot"></span> Brauzerda ishlaydi</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">C7 · C8 · C12 · struct · iomanip</span>
+      <h1>Talabalar <span class="grad">hisoboti</span></h1>
+      <p class="lede">
+        O'qituvchi jurnali: talaba ismi va baholari qo'shiladi, dastur o'rtacha ballni
+        hisoblab, reyting chiqaradi. Eng yaxshi talaba topiladi va kerak bo'lsa talaba
+        ro'yxatdan o'chiriladi. Har bir xato xabari konsol dasturi bilan aynan bir xil.
+      </p>
+      <ul class="chips">
+        <li>struct Talaba</li>
+        <li>vector&lt;int&gt; baholar</li>
+        <li>fixed · setprecision(2)</li>
+        <li>erase</li>
+      </ul>
+    </section>
+
+    <section class="workspace">
+      <div class="main-col">
+        <!-- 1. Qo'shish -->
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="num">1</span> Qo'shish</h2>
+            <span class="badge badge-soft">ism · baholar soni 1–10 · baho 1–5</span>
+          </div>
+
+          <form id="addForm" class="form" novalidate>
+            <div class="field">
+              <label for="ism">Talaba ismi</label>
+              <input id="ism" type="text" placeholder="Masalan: Ali" autocomplete="off" maxlength="40" />
+            </div>
+
+            <div class="field field-small">
+              <label for="soni">Baholar soni <span class="muted">(1–10)</span></label>
+              <input id="soni" type="text" inputmode="numeric" placeholder="3" autocomplete="off" maxlength="2" />
+            </div>
+
+            <div class="field field-full">
+              <label>Baholar <span class="muted">(har biri 1–5)</span></label>
+              <div id="baholar" class="grades">
+                <p class="grades-note">Avval baholar sonini kiriting.</p>
+              </div>
+            </div>
+
+            <div class="form-actions field-full">
+              <button type="submit" class="btn secondary">Qo'shish</button>
+              <button type="reset" class="btn ghost" id="formReset">Tozalash</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. Hisobot -->
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="num">2</span> Hisobot</h2>
+            <span class="badge badge-soft" id="reportCount">0 talaba</span>
+          </div>
+
+          <div id="reportBody" class="report"></div>
+        </div>
+
+        <!-- 4. O'chirish -->
+        <div class="card">
+          <div class="card-head">
+            <h2><span class="num">4</span> O'chirish</h2>
+            <span class="badge badge-soft">ro'yxatdagi raqam bo'yicha</span>
+          </div>
+          <form id="delForm" class="form del-form" novalidate>
+            <div class="field field-small">
+              <label for="delInput">Nechanchi talaba?</label>
+              <input id="delInput" type="text" inputmode="numeric" placeholder="1" autocomplete="off" maxlength="4" />
+            </div>
+            <button type="submit" class="btn ghost">O'chirish</button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <!-- Menyu -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Menyu</h2>
+            <span class="badge badge-soft">0 — tozalash</span>
+          </div>
+          <div class="menu" role="group" aria-label="Menyu">
+            <button type="button" class="menu-btn" data-amal="1"><span>1</span> Qo'shish</button>
+            <button type="button" class="menu-btn" data-amal="2"><span>2</span> Hisobot</button>
+            <button type="button" class="menu-btn" data-amal="3"><span>3</span> Eng yaxshi talaba</button>
+            <button type="button" class="menu-btn" data-amal="4"><span>4</span> O'chirish</button>
+            <button type="button" class="menu-btn menu-clear" data-amal="0"><span>0</span> Tozalash</button>
+          </div>
+        </div>
+
+        <!-- Holat -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Holat</h2>
+            <span class="badge" id="stateBadge">Ro'yxat bo'sh</span>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Talabalar</span>
+              <span class="stat-value" id="statTalabalar">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Xatolar</span>
+              <span class="stat-value" id="statXatolar">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Eng yaxshi</span>
+              <span class="stat-value stat-small" id="statEngYaxshi">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Eng yuqori o'rtacha</span>
+              <span class="stat-value" id="statEngOrtacha">—</span>
+            </div>
+          </div>
+          <p class="msg" id="msg" role="status">Menyudan amalni tanlang yoki talaba qo'shing.</p>
+        </div>
+
+        <!-- Chiqish (konsol matni) -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Dastur chiqishi</h2>
+            <span class="badge badge-soft">aynan matn</span>
+          </div>
+          <pre class="out" id="outBox" aria-live="polite"><span class="dim">// natijalar shu yerda to'planadi</span></pre>
+        </div>
+      </aside>
+    </section>
+
+    <section class="explain">
+      <article class="info-card">
+        <span class="step-no">01</span>
+        <h3>Tuzilma</h3>
+        <p>
+          <code>struct Talaba { string ism; vector&lt;int&gt; baholar; }</code> — har bir
+          talabaning o'z baholari vektori bor. Baholar soni 1–10 bilan cheklangan,
+          shuning uchun nolga bo'lish xavfi yo'q.
+        </p>
+      </article>
+      <article class="info-card">
+        <span class="step-no">02</span>
+        <h3>O'rtacha va format</h3>
+        <p>
+          <code>ortacha()</code> barcha baholar yig'indisini ularning soniga bo'ladi.
+          <code>fixed</code> va <code>setprecision(2)</code> natijani har doim ikki
+          xonali qilib chiqaradi: <code>4.67</code>, <code>5.00</code>.
+        </p>
+      </article>
+      <article class="info-card">
+        <span class="step-no">03</span>
+        <h3>Eng yaxshi va o'chirish</h3>
+        <p>
+          Eng katta o'rtacha topiladi; teng bo'lsa — birinchi talaba. O'chirishda
+          foydalanuvchi raqami 1 dan boshlanadi, indeks esa 0 dan:
+          <code>erase(begin() + i - 1)</code>.
+        </p>
+      </article>
+    </section>
+
+    <section class="code-card">
+      <div class="code-head">
+        <h2>Asosiy mantiq</h2>
+        <span class="badge badge-soft">app.js</span>
+      </div>
+<pre><code>ortacha(t):                      // yig'indi / baholar soni
+    yig = 0
+    for b in t.baholar: yig += b
+    return yig / t.baholar.size()
+
+eng_yaxshi(talabalar):           // teng bo'lsa — birinchisi
+    eng = 0
+    for i in 1..size-1:
+        if ortacha(talabalar[i]) &gt; ortacha(talabalar[eng]): eng = i
+    return talabalar[eng]
+
+xato(xabar): cout &lt;&lt; "Xato: " &lt;&lt; xabar &lt;&lt; endl;   // throw + catch</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Elementar programming · “Talabalar hisoboti” — struct, vektor va hisobot amalda.</p>
+    <p class="muted">Sof HTML · CSS · JavaScript, tashqi kutubxonalarsiz.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
